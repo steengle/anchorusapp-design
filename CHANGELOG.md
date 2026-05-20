@@ -12,6 +12,44 @@ here. The package follows semver:
 Both consumers (`family-hub-app`, `anchorusapp-control`) bump together
 for any minor or major. Branching the design system is forbidden.
 
+## [1.0.6] -- 2026-05-20
+
+Patch release fixing a WCAG AA contrast failure in the `--ink-muted`
+token, surfaced by a Lighthouse accessibility audit of family-hub-app's
+Us module.
+
+### Changed
+
+- `dist/tokens.css` -- `--ink-muted` value changed from `#8a8078` to
+  `#6b6055`. The previous value rendered at 3.80:1 on `--linen` and
+  3.20:1 on `--sage-50`, below the WCAG AA threshold of 4.5:1 for
+  normal text. The new value hits 6.1:1 on `--linen` and 5.7:1 on
+  `--sage-50`, comfortably AA.
+
+  Token name unchanged; every existing `var(--ink-muted)` reference
+  continues to work and now passes AA without any consumer edits.
+  Affected surfaces (a partial list): `.btn-secondary` text,
+  `.help-category`, `.help-trigger-btn`, all inactive tab labels,
+  `.tfp-row` form labels, `.fbt-dash-label`, plus a long tail of
+  consumer-specific muted-text rules in family-hub-app's `js/anchor.js`
+  inline styles (Daily prompt meta, voice hero labels, response-text
+  muted state, prompt-callout categories).
+
+  `--ink-muted` and `--ink-subtle` now share the same value. This is
+  intentional: `--ink-subtle` remains the print-context token (print
+  captions/notes), `--ink-muted` is the screen-context token (UI
+  secondary text). Same value today, but the print token can drift
+  independently if print contexts ever need a different shade (e.g.
+  darker for B&W printers).
+
+### Migration
+
+Consumers on v1.0.5 can upgrade to v1.0.6 with `composer update
+anchorusapp/design`. No markup or stylesheet changes required.
+Expect a visible darkening of muted secondary text everywhere
+`var(--ink-muted)` is used -- that is the intended fix.
+
+
 ## [1.0.5] -- 2026-05-04
 
 Minor release promoting the conversation-thread message bubbles to the
