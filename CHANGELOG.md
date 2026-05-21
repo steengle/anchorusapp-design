@@ -12,6 +12,47 @@ here. The package follows semver:
 Both consumers (`family-hub-app`, `anchorusapp-control`) bump together
 for any minor or major. Branching the design system is forbidden.
 
+## [1.0.8] -- 2026-05-21
+
+Patch release fixing two WCAG AA contrast failures in `.summary-card`,
+surfaced by a Lighthouse audit of family-hub-app's Budget module.
+
+### Changed
+
+- `dist/components.css` -- `.summary-label` color changed from
+  `var(--ink-dim)` (`#9a8f80`, ~3.0:1 on `--linen-inset`) to
+  `var(--ink-muted)` (`#6b6055`, ~6.0:1). Affects every "summary card"
+  in the system: the budget INCOME / EXPENSES / REMAINING labels,
+  Allowance dashboard labels, and any future card built on the same
+  pattern.
+
+- `dist/components.css` -- `.summary-value` font-weight changed from
+  `500` to `700`. Reason: the value text is inline-coloured by the
+  consumer (typically `var(--success)` for positive, `var(--danger)`
+  for negative). Those semantic colours hover near the AA-normal
+  threshold on `--linen-inset` (`--success` ~4.0:1, `--danger` ~5.0:1).
+  Bolding the value brings the text into the AA-Large weight class
+  (14pt bold), which only requires 3:1 contrast -- both colours
+  comfortably pass at that threshold. Visual effect: summary numbers
+  are now bolder, which matches the design intent of these cards
+  (the value is the key takeaway, not the label).
+
+### Migration
+
+Consumers on v1.0.7 can upgrade to v1.0.8 with `composer update
+anchorusapp/design`. No markup or stylesheet changes required. Expect
+summary labels to darken (same shade as other muted text) and summary
+values to render bolder.
+
+### Out of scope
+
+`--success` and `--danger` token values themselves are unchanged. If
+non-summary surfaces (e.g. a small inline `<span style="color:var(--
+success)">` outside a `.summary-card`) also fail AA, that would
+warrant a separate review of the semantic-colour palette rather than
+folding it into this patch.
+
+
 ## [1.0.7] -- 2026-05-20
 
 Patch release fixing a follow-on WCAG AA contrast failure in the
