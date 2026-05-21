@@ -12,6 +12,40 @@ here. The package follows semver:
 Both consumers (`family-hub-app`, `anchorusapp-control`) bump together
 for any minor or major. Branching the design system is forbidden.
 
+## [1.0.7] -- 2026-05-20
+
+Patch release fixing a follow-on WCAG AA contrast failure in the
+sidebar-label surface, missed by the v1.0.6 audit. Surfaced by a fresh
+Lighthouse pass on family-hub-app post-v1.0.6 deploy: the family-name
+chip and nav-group labels still failed AA because they route through
+`--sidebar-fg-dim`, which mapped to `--ink-dim` (`#9a8f80`, ~2.8:1 on
+`--linen-shade` -- documented in tokens.css as "AA-large on linen only").
+
+### Changed
+
+- `dist/tokens.css` -- `--sidebar-fg-dim` now maps to `var(--ink-muted)`
+  (`#6b6055`, AA 6.1:1 on `--linen`, ~4.7:1 on `--linen-shade`) instead
+  of `var(--ink-dim)`. Affected selectors: `.sidebar-brand .brand-family`
+  (the family-name chip rendered in the sidebar header).
+
+  `--ink-dim` itself is unchanged -- the token's documented contract is
+  "AA-large on linen only" and that's preserved for any consumer that
+  legitimately needs an AA-Large weight (headings, oversized labels).
+  This change tightens the *sidebar mapping* to use the AA-normal token
+  because sidebar labels are visually small.
+
+### Migration
+
+Consumers on v1.0.6 can upgrade to v1.0.7 with `composer update
+anchorusapp/design`. No markup changes required. Expect the sidebar's
+family-name chip to darken visibly -- that is the intended fix.
+
+Consumers that *also* use `var(--ink-dim)` directly on small text in
+their own CSS (e.g. family-hub-app's `.nav-group-label`) need a parallel
+consumer-side edit to swap to `var(--ink-muted)`; this package change
+alone won't fix those.
+
+
 ## [1.0.6] -- 2026-05-20
 
 Patch release fixing a WCAG AA contrast failure in the `--ink-muted`
