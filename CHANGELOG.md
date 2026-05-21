@@ -12,6 +12,46 @@ here. The package follows semver:
 Both consumers (`family-hub-app`, `anchorusapp-control`) bump together
 for any minor or major. Branching the design system is forbidden.
 
+## [1.0.9] -- 2026-05-21
+
+Patch release fixing four WCAG AA contrast failures in the event-colour
+palette (`--ev-*-text` tokens), surfaced by a Lighthouse audit of
+family-hub-app's Contacts module. The audit flagged only `.ct-badge--
+friends` (because that's the badge present in the test fixture), but
+the same root issue applies to three other variants -- swept together
+to avoid whack-a-mole on future module audits that exercise different
+badges.
+
+### Changed
+
+- `dist/tokens.css` -- darkened four `--ev-*-text` token values so all
+  six event-colour text tokens hit AA-normal (4.5:1+) when rendered on
+  their alpha-blended badge backgrounds over a paper-coloured surface:
+
+  | Token | Was | Now | Contrast |
+  |---|---|---|---|
+  | `--ev-gold-text`   | `#8b7340` (~3.7:1) | `#7a6230` | ~4.8:1 |
+  | `--ev-green-text`  | `#4b823c` (~4.0:1) | `#3d6b30` | ~5.3:1 |
+  | `--ev-purple-text` | `#9a4dba` (~4.2:1) | `#8a44a8` | ~5.1:1 |
+  | `--ev-copper-text` | `#c07038` (~3.1:1) | `#94552a` | ~4.8:1 |
+
+  `--ev-blue-text` (#2d64a0, ~5.0:1) and `--ev-red-text` (#b43c3c,
+  ~5.0:1) were already passing AA on the same bg shape and are
+  unchanged.
+
+  Visual effect on consumers: gold/green/purple/copper badges, pills,
+  and calendar event chips render with slightly darker label text. Hue
+  is preserved -- it's a value-only shift, not a hue rotation.
+
+### Migration
+
+Consumers on v1.0.8 can upgrade with `composer update anchorusapp/
+design`. No markup or stylesheet changes required. Calendar event chips,
+`.pill-gold` / `.pill-green` / `.pill-purple` / `.pill-copper`,
+Contacts category badges, and Budget's `.pill-purple` will all pick up
+the darker text automatically.
+
+
 ## [1.0.8] -- 2026-05-21
 
 Patch release fixing two WCAG AA contrast failures in `.summary-card`,
