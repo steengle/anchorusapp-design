@@ -89,12 +89,12 @@
        Event colors -- used by .pill-* color modifiers and any
        calendar-style colour-coded surface.
        ------------------------------------------------------------ */
-    --ev-gold:      rgba(139, 115, 64, .12);  --ev-gold-text:   #8b7340;
-    --ev-blue:      rgba(45, 100, 160, .1);   --ev-blue-text:   #2d64a0;
-    --ev-green:     rgba(75, 130, 60, .1);    --ev-green-text:  #4b823c;
-    --ev-red:       rgba(180, 60, 60, .1);    --ev-red-text:    #b43c3c;
-    --ev-purple:    rgba(154, 77, 186, .1);   --ev-purple-text: #9a4dba;
-    --ev-copper:    rgba(192, 112, 56, .1);   --ev-copper-text: #c07038;
+    --ev-gold:      rgba(139, 115, 64, .12);  --ev-gold-text:   #7a6230;  /* AA ~4.8:1 on near-white */
+    --ev-blue:      rgba(45, 100, 160, .1);   --ev-blue-text:   #2d64a0;  /* AA ~5.0:1 */
+    --ev-green:     rgba(75, 130, 60, .1);    --ev-green-text:  #3d6b30;  /* AA ~5.3:1 */
+    --ev-red:       rgba(180, 60, 60, .1);    --ev-red-text:    #b43c3c;  /* AA ~5.0:1 */
+    --ev-purple:    rgba(154, 77, 186, .1);   --ev-purple-text: #8a44a8;  /* AA ~5.1:1 */
+    --ev-copper:    rgba(192, 112, 56, .1);   --ev-copper-text: #94552a;  /* AA ~4.8:1 */
 
     /* ------------------------------------------------------------
        Extended chart palette.
