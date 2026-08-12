@@ -455,6 +455,26 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--sage-500); }
 
 /* =================================================================
    BUTTONS
+
+   TOUCH-TARGET FLOOR -- two tiers, not one (BRAND_V2 §9/§11).
+
+     44px  standalone primary actions (.btn-*). What Apple and Google
+           publish, and right for a control that stands on its own.
+     32px  compact controls in dense clusters -- .btn-sm, .btn-icon,
+           segmented toggles, settings tabs. Clears WCAG 2.2 AA (24px)
+           while keeping dense toolbars coherent.
+
+   The second tier exists because a flat 44px reading inflates controls
+   that were deliberately designed at ~29-32px: a segmented toolbar of
+   44px buttons is not more usable, it just stops fitting on a phone.
+   Do not "fix" a 32px compact control up to 44px -- that reading was
+   tried and reverted. Do fix anything BELOW 32px, which is the bug
+   this floor exists to catch.
+
+   The floor is unconditional, not behind (pointer: coarse). A control
+   too small for a finger is also a small mouse target, and one rule
+   that always holds is easier to keep true than one that only applies
+   on some devices.
    ================================================================= */
 
 .btn-primary,
@@ -560,6 +580,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--sage-500); }
 }
 
 /* Transparent icon-only button -- share, close, refresh, etc. */
+/* Icon-only button. Carries the compact floor in BOTH dimensions -- it is
+   square, so min-height alone would leave it 29px wide and still under. */
 .btn-icon {
     background: transparent;
     border: 0;
@@ -571,6 +593,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--sage-500); }
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-height: 32px;
+    min-width: 32px;
 }
 .btn-icon:hover { color: var(--sage-500); background: var(--hover-bg); }
 .btn-icon .icon { width: 1.1rem; height: 1.1rem; }
@@ -1065,6 +1089,11 @@ body.mode-intimate .modal-header h3 {
     overflow: hidden;
 }
 
+/* Compact floor + the inline-flex centring that makes it real: min-height on
+   a plain <button> pads the box without moving the label, so the two belong
+   together. This lived in family-hub-app's own app.css until v1.1.0 -- a
+   local override on a SHARED component, so the control plane never got the
+   floor and the two consumers had silently different segmented controls. */
 .view-toggle-btn {
     padding: .3rem .7rem;
     font-size: .75rem;
@@ -1073,10 +1102,18 @@ body.mode-intimate .modal-header h3 {
     color: var(--ink-muted);
     cursor: pointer;
     transition: background .15s, color .15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    min-width: 32px;
 }
 .view-toggle-btn:hover { background: var(--sage-50); }
 .view-toggle-btn.active { background: var(--sage-500); color: var(--paper); }
 
+/* min-width matters as much as min-height here: a single-character range
+   button ("Y" for year, in budget) measured 30px wide at a compliant 32px
+   tall, so a height-only floor reports clean and still misses it. */
 .view-btn {
     padding: .3rem .7rem;
     font-size: .75rem;
@@ -1086,6 +1123,11 @@ body.mode-intimate .modal-header h3 {
     border-right: 0.5px solid var(--divider);
     cursor: pointer;
     font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    min-width: 32px;
 }
 .view-btn:last-child { border-right: none; }
 .view-btn:hover { background: var(--sage-50); }
@@ -1417,9 +1459,17 @@ body.mode-intimate .modal-header h3 {
     margin-bottom: 1.25rem;
 }
 
+/* Settings tabs measured 25px tall -- the worst offender in the fleet, and
+   the primary navigation for that entire screen. min-width stays 0: these
+   flex to share the row, and a 32px floor there would break the layout on a
+   narrow phone. The height is what a finger needs. */
 .settings-tab {
     flex: 1 1 0;
     min-width: 0;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: .5rem .75rem;
     border: none;
     background: none;
