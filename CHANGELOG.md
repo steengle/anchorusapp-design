@@ -12,6 +12,70 @@ here. The package follows semver:
 Both consumers (`family-hub-app`, `anchorusapp-control`) bump together
 for any minor or major. Branching the design system is forbidden.
 
+## [1.1.0] -- 2026-08-12
+
+Minor release bringing every shared control that sat **below** the compact
+touch-target floor up to it, and moving the floor itself into the package so
+both consumers get it.
+
+Minor rather than patch because existing components change size; not major
+because nothing is renamed, removed or contract-changed, and no consumer
+needs a code change. Settings tabs grow 25px -> 32px, the largest visible
+movement in the release.
+
+### The floor is now stated in one place
+
+`components.css` gains a "TOUCH-TARGET FLOOR" block above `.btn` recording
+both tiers -- 44px standalone, 32px compact-in-cluster -- and, more usefully,
+recording that the flat-44px reading was tried and reverted. The numbers were
+previously spread across individual rules with no statement of the rule that
+produced them, so "is this 32px control a bug or the design?" could not be
+answered from the source. It now can.
+
+### Changed
+
+- `.settings-tab` -- 25px -> `min-height: 32px` (+ inline-flex centring).
+  The worst offender in the fleet, and the primary navigation for that entire
+  screen. `min-width` deliberately stays `0`: these flex to share a row, and
+  a width floor would break narrow phones.
+- `.btn-icon` -- 29x29 -> `min-height`/`min-width: 32px`. Square, so a
+  height-only floor would leave it under in the other dimension.
+- `.view-btn` -- gains `min-height`/`min-width: 32px`. The WIDTH is the real
+  fix: budget's single-character "Y" range button measured 30x32, so a
+  height-only floor reported it clean while it was still too small.
+- `.view-toggle-btn` -- same floor, same centring.
+
+### Fixed -- consumer drift on a shared component
+
+The 32px floor for `.view-btn` / `.view-toggle-btn` shipped in June (audit
+p19) but landed in **family-hub-app's own `css/app.css`**, not here. A local
+override on a shared component means the control plane never received it, so
+the two consumers have had visibly different segmented controls ever since.
+The rules move here, and family-hub-app drops its override in the same
+release. This is precisely the failure mode the package exists to prevent, so
+it is named rather than quietly folded in.
+
+### Consumer notes
+
+Both consumers bump together, per the policy above.
+
+- **family-hub-app** -- also deletes the now-redundant local
+  `.view-toggle-btn` / `.view-btn` floor from `css/app.css`.
+- **anchorusapp-control** -- measured by rendering the CP's real markup
+  against its real stylesheet chain under both versions (the CP has no local
+  stack, so this is the substitute for driving it):
+
+  | Control | v1.0.9 | v1.1.0 |
+  |---|---|---|
+  | `.settings-tab` | 419x34 | 419x34 -- **unchanged** |
+  | `.view-btn` | 32x29 | 32x**32** |
+
+  The CP's tabs are its own underline design and already sit at 34px, above
+  the floor, so `min-height: 32px` is inert for them. Its `.view-btn`
+  (backups view) inherits the package outright and gains the floor it should
+  have had since June -- the drift fix above, arriving on the consumer that
+  never got it. No CP code change needed.
+
 ## [1.0.9] -- 2026-05-21
 
 Patch release fixing four WCAG AA contrast failures in the event-colour
