@@ -61,13 +61,20 @@ Both consumers bump together, per the policy above.
 
 - **family-hub-app** -- also deletes the now-redundant local
   `.view-toggle-btn` / `.view-btn` floor from `css/app.css`.
-- **anchorusapp-control** -- this is NOT inert there, despite touching
-  components the CP barely uses. The CP overrides `.settings-tab` locally
-  (underline tabs, not the pill shape) but never sets `min-height`, so the
-  package floor cascades in and its tabs grow roughly 30px -> 32px. Its
-  `.view-btn` (backups view) inherits the package outright and gains the
-  floor it should have had since June. Both are improvements; neither needs
-  a code change.
+- **anchorusapp-control** -- measured by rendering the CP's real markup
+  against its real stylesheet chain under both versions (the CP has no local
+  stack, so this is the substitute for driving it):
+
+  | Control | v1.0.9 | v1.1.0 |
+  |---|---|---|
+  | `.settings-tab` | 419x34 | 419x34 -- **unchanged** |
+  | `.view-btn` | 32x29 | 32x**32** |
+
+  The CP's tabs are its own underline design and already sit at 34px, above
+  the floor, so `min-height: 32px` is inert for them. Its `.view-btn`
+  (backups view) inherits the package outright and gains the floor it should
+  have had since June -- the drift fix above, arriving on the consumer that
+  never got it. No CP code change needed.
 
 ## [1.0.9] -- 2026-05-21
 
